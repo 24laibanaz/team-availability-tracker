@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Availability Tracker</title>
+<style>
+body{font-family:Arial;background:#eef2ff;text-align:center;padding:20px}
+.card{background:white;padding:20px;border-radius:20px;max-width:500px;margin:auto;box-shadow:0 5px 15px #00000022}
+.member{display:flex;justify-content:space-between;align-items:center;background:#f8f8ff;padding:12px;margin:10px;border-radius:12px}
+button{padding:8px 14px;border:none;border-radius:20px;cursor:pointer;color:white;font-weight:bold}
+.Available{background:green}.Busy{background:red}.Away{background:orange}
+.badge{padding:5px 10px;border-radius:10px;color:white;font-size:13px}
+</style>
+</head>
+<body>
+<h1>👥 Team Availability Tracker</h1>
+<div class="card">
+<div id="team"></div>
+<p id="count"></p>
+</div>
+<script>
+let team=JSON.parse(localStorage.getItem("team")||`[
+{"name":"Laiba Naz","status":"Available"},
+{"name":"Ayesha Khan","status":"Busy"},
+{"name":"Fatima Ali","status":"Away"},
+{"name":"Sara Ahmed","status":"Available"},
+{"name":"Hira Malik","status":"Busy"}
+]`);
+function render(){
+document.getElementById("team").innerHTML=team.map((m,i)=>`
+<div class="member"><b>${m.name}</b>
+<span><span class="badge ${m.status}">${m.status}</span>
+<button onclick="change(${i})">Change 🔄</button></span></div>`).join("");
+let av=team.filter(t=>t.status==="Available").length;
+document.getElementById("count").innerText=av+" members Available ✅";
+}
+function change(i){
+let s=["Available","Busy","Away"];
+let cur=s.indexOf(team[i].status);
+team[i].status=s[(cur+1)%3];
+localStorage.setItem("team",JSON.stringify(team));
+render();
+}
+render();
+</script>
+</body>
+</html>
